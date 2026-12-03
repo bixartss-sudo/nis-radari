@@ -112,6 +112,7 @@
       b.onclick = () => {
         if (k === "viral") { durum.gorunum = "viral"; durum.grup = "tumu"; }
         else { durum.grup = k; if (durum.gorunum === "viral") durum.gorunum = "raf"; }
+        if (k === "shorts") durum.bicim = "shorts"; else if (durum.bicim === "shorts") durum.bicim = "hepsi";
         durum.kat = null; durum.secili = 0; yenile();
       };
       if (k === "viral") b.className = durum.gorunum === "viral" ? "aktif" : "";
@@ -126,7 +127,7 @@
       for (const k of katlar) {
         const n = R.kanallar.filter(c => (c.kat || {})[k.key]).length;
         const b = el("button", durum.kat === k.key ? "aktif" : "", `${esc(k.ad).toLocaleUpperCase("tr")} <span class="n">${n}</span>`);
-        b.onclick = () => { durum.kat = k.key; durum.secili = 0; yenile(); };
+        b.onclick = () => { durum.kat = k.key; if (k.bicim === "shorts") durum.bicim = "shorts"; durum.secili = 0; yenile(); };
         kn.appendChild(b);
       }
     }
@@ -349,6 +350,7 @@
   // ---------------------------------------------------------------- çekmece
   function neden(c) {
     const p = [];
+    if (c.vsay != null && c.vsay < 6) p.push(`DİKKAT: kanalda yalnız ${c.vsay} video var — tek viral videoyla yükselmiş olabilir, tekrarlanabilir model değil`);
     if (c.oran >= 1) p.push(`videoları abone sayısının ${c.oran.toFixed(1).replace(".", ",")} katı izleniyor — algoritma dışarıya itiyor`);
     else if (c.oran >= 0.3) p.push(`medyan video abonelerin %${Math.round(c.oran * 100)}'ine ulaşıyor`);
     if (c.yas != null && c.yas <= 365) p.push(`kanal ${yasYazi(c.yas)} önce açılmış`);
