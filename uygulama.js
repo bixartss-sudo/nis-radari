@@ -253,9 +253,9 @@
       tr.innerHTML = `<td class="sira">${i + 1}</td>
         <td><div class="kanal"><img loading="lazy" src="${esc(c.av || "")}" alt=""><div>${esc(c.ad)}${c.pt ? '<span class="rozet kirmizi">PATLAYAN</span>' : ""}${durum.fav.has(c.id) ? ' <span style="color:#ffd24a">★</span>' : ""}
           <small>${esc(c.h || "")} · ${c.bicim === "shorts" ? "Shorts" : c.bicim === "karisik" ? "Karışık" : "Uzun"} · ${DIL[c.dil] || c.dil}</small></div></div></td>
-        <td class="gizle">${esc(katAd[kat] || "")}</td><td class="sag">${sayi(c.abone)}</td>
+        <td class="gizle">${esc(katAd[kat] || "")}</td><td class="sag">${c.abone ? sayi(c.abone) : "gizli"}</td>
         <td class="sag gizle">${sayi(c.bicim === "shorts" ? c.m_kisa : c.m_uzun || c.m_kisa)}</td>
-        <td class="sag">${(c.oran || 0).toFixed(2).replace(".", ",")}</td><td class="sag gizle">${yasYazi(c.yas)}</td>
+        <td class="sag">${c.abone ? (c.oran || 0).toFixed(2).replace(".", ",") : "—"}</td><td class="sag gizle">${yasYazi(c.yas)}</td>
         <td class="sag gizle">${c.haftalik ?? "—"}</td><td class="gizle">${c.bicim === "shorts" ? "—" : sureYazi(c.ort_sure)}</td>
         <td>${cub(c.p)}</td><td class="gizle">${cub(c.x)}</td><td class="gizle">${cub(c.e)}</td>`;
       tr.onclick = () => { durum.secili = i; cekmeceAc(c); };
