@@ -1,87 +1,57 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23232323%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23e8452c%22 font-family=%22serif%22 font-weight=%22900%22%3EN%3C/text%3E%3C/svg%3E">
 <title>Niş Radarı</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2224%22 fill=%22none%22 stroke=%22%238a3340%22 stroke-width=%2212%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=Bebas+Neue&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Oswald:wght@500;700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stil.css">
+<script>try{if(localStorage.getItem("nisradar.tema")==="acik")document.documentElement.classList.remove("dark")}catch(e){}</script>
 </head>
 <body>
-<div class="sahne">
-  <main class="cerceve" id="cerceve">
+<div class="uygulama">
+  <aside class="yan" id="yan">
+    <a class="marka" href="#" id="marka"><span class="halka"></span><span>Niş Radarı</span><em>Beta</em></a>
+    <nav class="yan-menu" id="yanMenu"></nav>
+    <div class="yan-alt" id="yanAlt"></div>
+  </aside>
+  <div class="perde-yan" id="perdeYan"></div>
+
+  <div class="govde">
     <header class="ust">
-      <div class="ust-sol">
-        <button class="kutucuk" id="gorunumBtn" title="Raf / Liste / Fikirler">LİSTE</button>
-        <button class="kutucuk" id="fikirBtn">FİKİRLER</button>
-        <a class="kutucuk" href="rapor.html" style="text-decoration:none">RAPOR</a>
-        <button class="kutucuk" id="favBtn" title="Favoriler">★ <span id="favSay">0</span></button>
+      <button class="ikon-btn" id="yanBtn" aria-label="Menü"></button>
+      <div class="ust-baslik"><h1 id="sayfaBaslik">Ana Sayfa</h1><p id="sayfaAlt"></p></div>
+      <div class="ust-sag">
+        <label class="arama"><span class="ik" data-ik="search"></span><input id="ara" type="search" placeholder="Kanal, konu, video ara…" autocomplete="off"><kbd>/</kbd></label>
+        <button class="ikon-btn" id="temaBtn" aria-label="Tema"></button>
       </div>
-      <div class="logo" id="logo" title="Başa dön">
-        <span class="logo-jp">NİŞ</span>
-        <span class="logo-tr">RADARI<br>KANAL ARŞİVİ</span>
-      </div>
-      <div class="ust-sag" id="guncelBilgi">—</div>
     </header>
-
-    <nav class="filtre" id="grupFiltre"></nav>
-    <nav class="filtre ince" id="katFiltre"></nav>
-    <div class="arac" id="arac">
-      <div class="secmeli" id="bicimSec" data-ad="BİÇİM"></div>
-      <div class="secmeli" id="siraSec" data-ad="SIRA"></div>
-      <div class="secmeli" id="boySec" data-ad="BOY"></div>
-      <div class="secmeli" id="dilSec" data-ad="DİL"></div>
-      <label class="ara"><span>ARA</span><input id="ara" type="search" placeholder="kanal, konu…" autocomplete="off"></label>
-    </div>
-
-    <section class="raf-alan" id="rafAlan">
-      <div class="raf" id="raf"></div>
-      <div class="bos" id="bos" hidden>Bu filtrede kanal yok.</div>
-    </section>
-
-    <section class="liste-alan" id="listeAlan" hidden></section>
-    <section class="fikir-alan" id="fikirAlan" hidden></section>
-    <section class="fikir-alan" id="viralAlan" hidden></section>
-
-    <section class="baslik-alan" id="baslikAlan">
-      <button class="ok" id="geri" aria-label="Önceki">&larr;</button>
-      <div class="baslik-orta">
-        <h1 id="kAd">—</h1>
-        <div class="alt-kirmizi" id="kAlt"></div>
-        <div class="yil" id="kYil"></div>
-      </div>
-      <button class="ok" id="ileri" aria-label="Sonraki">&rarr;</button>
-    </section>
-
-    <footer class="alt">
-      <span>© NİŞ RADARI — VERİ: YOUTUBE (yt-dlp + RSS)</span>
-      <span id="sayac">0 / 0</span>
-      <span><a href="#" id="yardimBtn">NASIL OKUNUR</a></span>
-    </footer>
-  </main>
+    <main class="icerik" id="icerik"></main>
+  </div>
 </div>
 
 <aside class="cekmece" id="cekmece" aria-hidden="true">
-  <button class="kapat" id="kapat" aria-label="Kapat">✕</button>
+  <button class="ikon-btn kapat" id="kapat" aria-label="Kapat"></button>
   <div id="cekmeceIc"></div>
 </aside>
 <div class="perde" id="perde"></div>
 
-<div class="yardim" id="yardim" hidden>
-  <div class="yardim-ic">
-    <button class="kapat" id="yardimKapat">✕</button>
-    <h2>Nasıl okunur</h2>
-    <p><b>Potansiyel (P)</b> — son videoların medyan izlenmesi, izlenme/abone oranı, izlenme hızı, aktiflik ve takip edilen abone büyümesi. Küçük-orta kanallara hafif artı. “Bu formatı ben de yapsam tutar mı?” sorusunun cevabı.</p>
-    <p><b>Patlama (X)</b> — son 12 ayda açılmış kanallar için: örneklemdeki toplam izlenme ÷ kanal yaşı. 12 aydan eski kanallarda sıfıra iner. “Bir anda patlayan” rafı bu puanla sıralanır.</p>
-    <p><b>Yatırım (E)</b> — uzun video süresi, eski videoların hâlâ yeni videolar kadar izlenmesi (eskime oranı) ve az yüklemeyle yüksek izlenme. Evergreen / uzun vadeli içerik ölçüsü.</p>
-    <p><b>Oran</b> — medyan izlenme ÷ abone. 1'in üstü: video aboneden fazla kişiye gidiyor (algoritma iteliyor).</p>
-    <p><b>Eskime</b> — eski videoların medyanı ÷ yeni videoların medyanı. 1'in üstü: eski videolar birikerek izlenmeye devam ediyor.</p>
-    <p>Klavye: ← → raf, Enter ayrıntı, / arama, L liste, F fikirler, Esc kapat. Yıldız (★) favorilere ekler; favoriler bu tarayıcıda saklanır.</p>
-    <p>Veriler her gece otomatik yenilenir (launchd). Elle: <code>~/yt/nis-radar/toplayici/calistir.sh</code></p>
+<div class="modal" id="yardim" hidden>
+  <div class="modal-ic">
+    <button class="ikon-btn kapat" id="yardimKapat" aria-label="Kapat"></button>
+    <h2>Puanlar nasıl okunur?</h2>
+    <dl>
+      <dt>Viral oran (×)</dt><dd>Son videoların medyan izlenmesi ÷ abone sayısı. 1'in üstü: video aboneden fazla kişiye gidiyor, algoritma dışarıya itiyor.</dd>
+      <dt>Potansiyel (P)</dt><dd>Medyan izlenme, viral oran, izlenme hızı, aktiflik ve abone büyümesi. Küçük-orta kanallara hafif artı. “Bu formatı ben yapsam tutar mı?”</dd>
+      <dt>Patlama (X)</dt><dd>Yalnız son 12 ayda açılan kanallar: toplam izlenme ÷ kanal yaşı. Eski kanallarda 0.</dd>
+      <dt>Yatırım (E)</dt><dd>Uzun video süresi, eski videoların hâlâ izlenmesi (eskime oranı) ve az yüklemeyle yüksek izlenme. Evergreen ölçüsü.</dd>
+      <dt>Güven</dt><dd>10'dan az videosu olan kanalların puanı kırpılır; tek viral videoyla yükselen kanallar listenin üstüne çıkmaz.</dd>
+    </dl>
+    <p class="soluk">Kısayollar: <kbd>/</kbd> arama · <kbd>Esc</kbd> kapat · ★ favoriler bu tarayıcıda saklanır. Veriler her gece 04:30'da YouTube'dan (yt-dlp + RSS) yeniden toplanır.</p>
   </div>
 </div>
 

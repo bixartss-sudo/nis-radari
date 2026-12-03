@@ -2,26 +2,36 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Niş Radarı — Rapor</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23d8262e'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='Arial Black'>N</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=TASA+Orbiter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("nisradar.tema")==="acik")document.documentElement.classList.add("acik")}catch(e){}</script>
 <style>
-body{margin:0;background:#141414;color:#e9e4da;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
-main{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
-.ust{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:14px;margin-bottom:10px}
-.ust a{color:#e9e4da;text-decoration:none;border:1px solid #e9e4da;padding:4px 12px;font:12px "Archivo Black";letter-spacing:.08em}
-.logo{font:22px "Archivo Black";color:#d8262e}
-h1{font:30px/1.2 "Archivo Black";margin:26px 0 8px}
-h2{font:20px "Archivo Black";color:#f2c14e;margin:42px 0 10px;border-top:1px solid #2a2a2a;padding-top:22px}
-h3{font:16px "Archivo Black";margin:28px 0 8px}
-a{color:#7fc4ff}
-code{background:#222;padding:1px 5px;border-radius:3px;font-size:.9em}
-.tablo{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
-th,td{border-bottom:1px solid #2c2c2c;padding:7px 8px;text-align:left;vertical-align:top}
-th{color:#9a9488;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-tr:hover td{background:#1c1c1c}
+:root{--bg:oklch(11.97% .021 251);--fg:oklch(98% 0 0);--kart:oklch(17% .02 255);--kart2:oklch(20% .02 255);--soluk:oklch(70% .015 255);--cizgi:oklch(24% .02 255);--bordo:oklch(45% .12 15);--bordo-acik:oklch(68% .12 15);--izgara:oklch(98% 0 0/.035)}
+.acik{--bg:oklch(98.5% .006 20);--fg:oklch(14.5% .01 20);--kart:oklch(99.5% .003 20);--kart2:oklch(96.5% .008 20);--soluk:oklch(52% .012 20);--cizgi:oklch(91% .006 20);--bordo:oklch(35% .12 15);--bordo-acik:oklch(45% .13 15);--izgara:oklch(14.5% .01 20/.045)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 "TASA Orbiter",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+background-image:repeating-linear-gradient(90deg,var(--izgara) 0 1px,transparent 1px 32px),repeating-linear-gradient(0deg,var(--izgara) 0 1px,transparent 1px 32px)}
+.ust{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-bottom:1px solid var(--cizgi);background:color-mix(in oklch,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--bordo-acik);text-decoration:none}
+.logo i{width:22px;height:22px;border-radius:50%;border:6px solid var(--bordo);box-shadow:0 0 12px oklch(45% .13 15/.5)}
+.ust a.don{color:#fff;background:var(--bordo);text-decoration:none;padding:7px 14px;border-radius:10px;font-size:13px;font-weight:500}
+main{max-width:1040px;margin:24px auto;padding:8px 36px 60px;background:var(--kart);border:1px solid var(--cizgi);border-radius:16px}
+h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:26px 0 8px}
+h2{font-size:20px;font-weight:700;margin:40px 0 10px;padding-top:22px;border-top:1px solid var(--cizgi);display:flex;gap:10px;align-items:center}
+h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--bordo-acik)}
+h3{font-size:16px;font-weight:600;margin:26px 0 8px;color:var(--bordo-acik)}
+a{color:var(--bordo-acik)}
+code{background:var(--kart2);border:1px solid var(--cizgi);padding:1px 6px;border-radius:5px;font-size:.88em}
+blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid var(--bordo-acik);background:var(--kart2);border-radius:0 10px 10px 0;color:var(--soluk)}
+.tablo{overflow-x:auto;border:1px solid var(--cizgi);border-radius:12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--cizgi);padding:8px 10px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--soluk);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:var(--kart2)}
+tr:hover td{background:oklch(45% .12 15/.1)}
 li{margin:4px 0}
-</style></head><body><main>
-<div class="ust"><span class="logo">NİŞ RADARI</span><a href="./">← RAFA DÖN</a></div>
+strong{color:var(--fg)}
+@media(max-width:700px){main{margin:0;border-radius:0;border:0;padding:4px 16px 40px}h1{font-size:24px}}
+</style></head><body>
+<div class="ust"><a class="logo" href="./"><i></i>Niş Radarı</a><a class="don" href="./">← Panele dön</a></div><main>
 <h1>Niş Radarı — Özet Rapor (3 Aralık 2026)</h1>
 <p>Hedef: <strong>uzun vadeli yatırım</strong> gibi çalışan, yıllarca izlenmeye devam eden dar nişler. 1–2 saatlik (ve daha uzun) formatlar dahil.
 Kaynaklar: 2 tam radar turu (≈1.800 YouTube araması, 14.000+ aday, 3.000+ kanal ölçümü), Shorts hashtag akışları (80 etiket, 3.200 popüler Short), Reddit (Arctic Shift, 12 alt-reddit), web araştırması (AIR, Kapwing, Tubefilter, 404 Media, Bloomberg, vidIQ).
